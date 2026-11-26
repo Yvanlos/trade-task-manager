@@ -1,6 +1,5 @@
 # Trade Task Manager
-
-![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+[![Trade Task Manager CI/CD Pipeline](https://github.com/Yvanlos/trade-task-manager/actions/workflows/cy.yml/badge.svg)](https://github.com/Yvanlos/trade-task-manager/actions)![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.2-6DB33F?logo=springboot)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?logo=postgresql)
 ![Docker](https://img.shields.io/badge/Docker-Compose-blue?logo=docker)
