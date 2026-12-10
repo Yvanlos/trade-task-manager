@@ -1,33 +1,46 @@
 package com.yvanlos.trade_task_manager.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Table;
-import jakarta.persistence.Id;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Column;
-
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "trade_tasks")
 public class TradeTask {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @Column(nullable = false)
     private String title;
+
     private String description;
+
     @Column(nullable = false)
     private String status = "OPEN";
+
     private String priority = "MEDIUM";
+
+    @Column(name = "created_at")
     private LocalDateTime createAt = LocalDateTime.now();
-    public TradeTask(){}
-    public TradeTask(String title, String description, String status, String priority){
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "trading_account_id", nullable = false)
+    private TradingAccount tradingAccount;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "asset_id", nullable = true)
+    private Asset asset;
+
+    public TradeTask() {}
+
+    public TradeTask(String title, String description, String status, String priority, TradingAccount tradingAccount, Asset asset) {
         this.title = title;
         this.description = description;
         this.status = status;
         this.priority = priority;
+        this.tradingAccount = tradingAccount;
+        this.asset = asset;
     }
 
     public Long getId() {
@@ -76,5 +89,21 @@ public class TradeTask {
 
     public void setCreateAt(LocalDateTime createAt) {
         this.createAt = createAt;
+    }
+
+    public TradingAccount getTradingAccount() {
+        return tradingAccount;
+    }
+
+    public void setTradingAccount(TradingAccount tradingAccount) {
+        this.tradingAccount = tradingAccount;
+    }
+
+    public Asset getAsset() {
+        return asset;
+    }
+
+    public void setAsset(Asset asset) {
+        this.asset = asset;
     }
 }
